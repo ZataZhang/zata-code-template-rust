@@ -31,6 +31,7 @@
 
 ## Critical Summary
 
+- 需要分支的任务，若当前目录未明确分配给本任务作为独立 Git worktree，则先创建独立 worktree，再修改、验证和提交。优先使用仓库提供的 `just worktree`，仓库未提供该命令时用 `git worktree add`。原地切换分支或更新原目录当前检出的分支须经用户明确授权。详见 [并行会话的 Worktree 隔离](docs/ai-standards/tooling.md#并行会话的-worktree-隔离)。
 - 每次需求、方案与任务规划讨论默认评估 ROI，优先推荐最小有效方案；不为未提出的未来需求增加抽象。详见 `docs/ai-standards/index.md` 的「讨论与规划的 ROI 原则」。
 - 项目以 AI Agent 理解并执行指令为核心；不为追求 100% 规范遵守率而逐条增加程序校验或硬门禁。能由编译器或现有守卫测试强制的约束（`unsafe`、`missing_docs`、依赖方向）除外。详见 `docs/ai-standards/index.md` 的「Agent 指令与程序边界」。
 - 依赖方向（Cargo 拦截未声明的依赖，`services/accounts/tests/architecture.rs` 检查已声明的依赖，违规则 `just test` 失败）：账号私有层 `tpl-api`、`tpl-engines`、`tpl-infrastructure` 只依赖 `tpl-core`；`tpl-core` 不依赖内部 crate；只有 `tpl-accounts` 依赖这些账号层。后续业务服务不得依赖账号领域、仓储或迁移；确有跨服务复用需求时，先提取无业务归属的独立契约或平台 crate。**改任何 `Cargo.toml` 的依赖前先核对这条。**
