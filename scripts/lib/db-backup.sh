@@ -29,7 +29,7 @@ trap 'rm -f "$TEMP" "$AGENT_TEMP" "$TRACING_TEMP"' EXIT
 "${COMPOSE[@]}" exec -T postgres pg_dump -U app -d app --format=custom --no-owner >"$TEMP"
 
 # 校验：能列出目录说明文件是完整可读的 dump，且确实包含用户表。
-if ! "${COMPOSE[@]}" exec -T postgres pg_restore --list <"$TEMP" | grep -q ' users$\| TABLE public users '; then
+if ! "${COMPOSE[@]}" exec -T postgres pg_restore --list <"$TEMP" | grep ' users$\| TABLE public users ' >/dev/null; then
   echo "备份校验失败：dump 里找不到 users 表，已丢弃" >&2
   exit 1
 fi
