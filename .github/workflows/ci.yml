@@ -97,7 +97,7 @@ jobs:
 
   web-admin:
     name: Admin frontend (typecheck, lint, unused code, tests, build)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
